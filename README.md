@@ -33,7 +33,7 @@ Rscript Aprime_analysis.R
 
 ## GitHub → Zenodo 归档步骤
 
-1. 新建私有 GitHub 仓库，上传本目录 4 个文件（**不要**上传 CSV）
+1. 新建**公开** GitHub 仓库（Zenodo 自动归档需公开仓库），上传本目录 6 个文件：R 脚本、README、R 实跑日志、数据字典、披露说明、期望输出（**不要**上传 CSV）
 2. 提交时 commit message 写明：`post-hoc amendment: phenotype -> continuous Cdyn`
 3. Settings → Releases → 打 tag `v1.0`
 4. Zenodo → 关联 GitHub 账号 → 打开该仓库归档开关 → 每次 release 自动冻结并给 DataCite DOI
