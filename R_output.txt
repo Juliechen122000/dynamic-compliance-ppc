@@ -1,0 +1,64 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+data file = ../Aprime_main_dataset.csv 
+loaded rows = 5982 
+
+########## PRIMARY: continuous Cdyn per 10 ##########
+
+=== 0 complete-case (ASA/BMI missing dropped) ===
+n = 5796  events = 160 
+  aOR = 0.737 (0.607-0.895), p = 0.00205
+  cluster-robust CI = 0.581-0.934
+  E-value(point) = 2.054, E-value(CI near-null 0.895) = 1.480
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+=== 1 ASA missing -> ASA1-2 ===
+n = 5942  events = 164 
+  aOR = 0.739 (0.610-0.895), p = 0.001932
+  cluster-robust CI = 0.586-0.931
+  E-value(point) = 2.045, E-value(CI near-null 0.895) = 1.480
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+=== 2 ASA missing -> ASA3-4 ===
+n = 5942  events = 164 
+  aOR = 0.741 (0.612-0.897), p = 0.002105
+  cluster-robust CI = 0.587-0.934
+  E-value(point) = 2.038, E-value(CI near-null 0.897) = 1.473
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+=== 3 ASA1-2 + BMI median 26.5 ===
+n = 5982  events = 165 
+  aOR = 0.738 (0.610-0.893), p = 0.001789
+  cluster-robust CI = 0.586-0.929
+  E-value(point) = 2.048, E-value(CI near-null 0.893) = 1.486
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+########## SECONDARY: cdyn <30 binary (French) ##########
+
+=== binary <30 complete-case ===
+n = 5796  events = 160 
+  aOR = 1.753 (1.178-2.609), p = 0.005636
+  cluster-robust CI = 1.161-2.648
+  E-value(point) = 2.902, E-value(CI near-null 1.178) = 1.636
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+=== binary <30 ASA1-2 + BMI median ===
+n = 5982  events = 165 
+  aOR = 1.752 (1.184-2.593), p = 0.00506
+  cluster-robust CI = 1.170-2.624
+  E-value(point) = 2.900, E-value(CI near-null 1.184) = 1.650
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+########## GATE ##########
+cut-D requires CI crosses 1 AND E-value>1.5; or selection E-value>2
+primary aOR=0.737 CI 0.607-0.895 crosses1=NO
+French OR 1.30 in binary CI: YES 

@@ -1,0 +1,52 @@
+A' 主分析期望输出（R 4.6.0 实跑验证 + Python IRLS 交叉核对）
+================================================================
+来源：本机 R 4.6.0（C:\Program Files\R\R-4.6.0\bin\Rscript.exe）实跑
+      Aprime_analysis.R 输出（R_output.txt），与 Python 标准库 IRLS
+      （q_a1_adjusted.txt / q_a1_sensitivity.txt）逐项交叉核对，完全一致。
+用途：任何环境重跑后逐项核对；小数点后 3 位应一致。
+
+--- 载入 ---
+loaded rows = 5982
+
+--- PRIMARY: continuous cdyn per 10 ---
+0 complete-case:
+  n = 5796  events = 160
+  aOR = 0.737 (0.607-0.895), p = 0.00205
+  cluster-robust CI = 0.581-0.934
+  E-value(point) = 2.054, E-value(CI near-null 0.895) = 1.480
+  其他协变量（完整病例）:
+    age_years      1.036 (1.021-1.050)
+    asa34          1.542 (1.037-2.293)
+    emergency      1.796 (1.121-2.879)
+    surgery_grp0B  0.715 (0.472-1.083)
+    surgery_grp02  0.808 (0.482-1.354)
+    anes_duration  1.002 (1.001-1.003)
+    bmi            0.940 (0.901-0.981)
+
+1 ASA missing -> ASA1-2:
+  n = 5942  events = 164  aOR = 0.739 (0.610-0.895)
+2 ASA missing -> ASA3-4:
+  n = 5942  events = 164  aOR = 0.741 (0.612-0.897)
+3 ASA1-2 + BMI median 26.5:
+  n = 5982  events = 165  aOR = 0.738 (0.610-0.893)
+
+--- SECONDARY: cdyn <30 binary ---
+0 complete-case:
+  aOR = 1.753 (1.178-2.609)
+  cluster-robust CI = 1.161-2.648
+  E-value(point) = 2.902, E-value(CI near-null 1.178) = 1.636
+3 ASA1-2 + BMI median:
+  aOR = 1.752 (1.184-2.593)
+
+--- GATE ---
+primary CI crosses 1 = NO  -> A' 保留，不切 D
+French 1.30 in binary CI = YES -> "与法国效应兼容"（非"检不出"）
+
+--- 允许的数值漂移 ---
+R glm() 与 Python IRLS 在收敛阈值/极值裁剪上略有差异，
+aOR 允许 ±0.002，CI 端点允许 ±0.005。
+若漂移超出此范围，优先检查：
+  1) read.csv(skip=1) 是否正确跳过首行 "Timing is off."
+  2) surgery_grp 参考水平是否为 "other"
+  3) asa34 是否按 >=3 定义（原 asa_num=5 有 5 台，同归 3-4 组）
+  4) complete.cases 的变量列表是否含 cdyn_lt30
